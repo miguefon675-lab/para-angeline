@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz 2026, Mi Angeline 🩵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lila-claro: #e1bee7;
+            --lila-medio: #ce93d8;
+            --lila-oscuro: #9c27b0;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: #0a0412;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden; color: white; position: relative;
+        }
+
+        #canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+        #btn-abrir {
+            padding: 18px 40px; font-size: clamp(1.2rem, 5vw, 1.8rem);
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(45deg, var(--lila-medio), #f3e5f5);
+            color: #4a148c; border: none; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 0 30px rgba(206, 147, 216, 0.4);
+            z-index: 100; font-weight: bold; animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .glass-card {
+            display: none; 
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(225, 190, 231, 0.3); 
+            border-radius: 25px;
+            padding: 30px 25px; 
+            width: 90%; 
+            max-width: 450px;
+            text-align: center; 
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+            z-index: 10; 
+            animation: fadeIn 1.2s ease-out;
+            max-height: 75vh; 
+            overflow-y: scroll;
+            scrollbar-width: none; 
+            -ms-overflow-style: none; 
+        }
+
+        .glass-card::-webkit-scrollbar { display: none; width: 0 !important; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
+            color: var(--lila-claro); margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(225, 190, 231, 0.5);
+        }
+
+        #typing-text {
+            font-size: clamp(0.95rem, 4vw, 1.1rem); line-height: 1.8;
+            color: #f8f0fb; text-align: center;
+            white-space: pre-wrap; word-wrap: break-word;
+        }
+
+        #corazon-final {
+            font-size: 2.5rem; 
+            margin-top: 40px; 
+            padding-bottom: 40px;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        .floating {
+            position: absolute; top: -50px; user-select: none;
+            pointer-events: none; animation: fall linear forwards; z-index: 5;
+        }
+
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop preload="auto">
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="canvas"></canvas>
+
+    <button id="btn-abrir" onclick="iniciarSorpresa()">Para Ti Mi Angeline🩵</button>
+
+    <div class="glass-card" id="mi-carta">
+        <h1>¡Feliz Año Nuevo Mi Angeline!</h1>
+        <div id="typing-text"></div>
+        <div id="corazon-final">🩵</div>
+    </div>
+
+    <script>
+        const textoParaEscribir =`Llega el fin de año y, al mirar atrás, tengo claro que lo mejor que me ha pasado fue poder conocerte. Agradezco a Dios por haberte puesto en mi camino; no sabes cuánto me haces feliz, tanto que estoy convencido de que podría vivir contigo toda una vida. Hoy quiero agradecerte por cada sentimiento y pensamiento compartido, por el tiempo que me has regalado y por todos los momentos felices.
+
+Eres mi mundo y una de las personas más importantes en mi vida. Me pierdo en esos ojitos tuyos donde veo mil y una galaxias, me encanta el brillo de tu cabello y esa sonrisa tan perfecta que le otorga paz a mi alma; simplemente, tu belleza no tiene comparación.
+
+Este año nuevo no sé qué nos prepare, pero tengo claro que si es junto a ti, no podría pedir más. Sé que habrá días en los que quizás estés triste y sientas que el mundo está en tu contra, días donde el dolor de crecer se siente intensamente. Pero recuerda que el sufrimiento y las risas moldean nuestra historia porque aún somos jóvenes y lo sentimos todo con fuerza. Yo lo entiendo, y por eso quiero que sepas que, pase lo que tenga que pasar, esperaré para estar a tu lado el tiempo que sea necesario. No importa si son años, meses o segundos, pero quiero que sea contigo y solo contigo.
+
+Si necesitas que te demuestre una y otra vez los sentimientos de mi corazón, lo haré. Como dijo la mamá de Go Darim: "Intenta no fijarte en lo que dice una persona, presta atención a cómo actúa. Solo así sabrás si es sincero o no". Por eso, mi plan para este nuevo año es demostrártelo con hechos. Te deseo mucha prosperidad y que este nuevo comienzo nos mantenga unidos.
+
+FELIZ AÑO NUEVO`;
+
+        function iniciarSorpresa() {
+            const audio = document.getElementById('musica');
+            audio.play().catch(e => console.log("Audio Error"));
+
+            document.getElementById('btn-abrir').style.display = 'none';
+            const card = document.getElementById('mi-carta');
+            card.style.display = 'block';
+            
+            escribirTexto();
+            setInterval(createFloatingElement, 400);
+            initFireworks();
+        }
+
+        function escribirTexto() {
+            let i = 0;
+            const container = document.getElementById('typing-text');
+            const corazon = document.getElementById('corazon-final');
+
+            function type() {
+                if (i < textoParaEscribir.length) {
+                    container.innerHTML += textoParaEscribir.charAt(i);
+                    i++;
+                    // Velocidad un poco más lenta (60ms)
+                    setTimeout(type, 60); 
+                } else {
+                    corazon.style.opacity = "1";
+                    // ¡Explosión masiva al terminar!
+                    lluviaDeFuegos();
+                }
+            }
+            type();
+        }
+
+        // Función para crear muchos fuegos artificiales al final
+        function lluviaDeFuegos() {
+            let disparos = 0;
+            const intervaloFinal = setInterval(() => {
+                createFirework();
+                disparos++;
+                if (disparos > 15) clearInterval(intervaloFinal);
+            }, 200);
+        }
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initFireworks() {
+            resize();
+            window.addEventListener('resize', resize);
+            animate();
+            // Fuegos lentos mientras escribe
+            setInterval(createFirework, 1200);
+        }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 10, // Un poco más de fuerza
+                    y: (Math.random() - 0.5) * 10
+                };
+                this.alpha = 1;
+                this.friction = 0.96;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 1.8, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.01;
+            }
+        }
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.5);
+            const colors = ['#e1bee7', '#ffffff', '#ce93d8', '#f3e5f5', '#80deea'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(10, 4, 18, 0.2)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                if (particles[i].alpha > 0) {
+                    particles[i].update();
+                    particles[i].draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.classList.add('floating');
+            el.innerText = ['🌷', '💜', '🩵', '🌸'][Math.floor(Math.random()*4)];
+            el.style.left = Math.random() * 95 + 'vw';
+            el.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+    </script>
+</body>
+</html>
