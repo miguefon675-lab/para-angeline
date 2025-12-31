@@ -25,7 +25,6 @@
 
         #canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-        /* --- NUEVO ESTILO: Título Animado --- */
         .welcome-container {
             position: absolute;
             top: 20%;
@@ -55,7 +54,6 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-15px); }
         }
-        /* ----------------------------------- */
 
         #btn-abrir {
             padding: 18px 40px; font-size: clamp(1.2rem, 5vw, 1.8rem);
@@ -155,14 +153,27 @@ FELIZ AÑO NUEVO ANGELINE`;
 
         function iniciarSorpresa() {
             const audio = document.getElementById('musica');
-            audio.play().catch(e => console.log("Audio Error"));
+            
+            // INTENTO DE REPRODUCCIÓN FORZADA
+            // Los navegadores modernos requieren que el audio se inicie 
+            // directamente en el evento de clic del usuario.
+            audio.play().then(() => {
+                console.log("Música iniciada correctamente");
+            }).catch(error => {
+                console.warn("Fallo inicial, reintentando...", error);
+                // Si falla por falta de carga, lo forzamos
+                audio.load();
+                audio.play();
+            });
 
-            // Oculta todo el bloque inicial (título + botón)
+            // Oculta el menú inicial
             document.getElementById('contenedor-inicio').style.display = 'none';
             
+            // Muestra la carta
             const card = document.getElementById('mi-carta');
             card.style.display = 'block';
             
+            // Inicia las animaciones visuales
             escribirTexto();
             setInterval(createFloatingElement, 400);
             initFireworks();
@@ -186,6 +197,7 @@ FELIZ AÑO NUEVO ANGELINE`;
             type();
         }
 
+        // --- Lógica de Fuegos Artificiales y Partículas ---
         function lluviaDeFuegos() {
             let disparos = 0;
             const intervaloFinal = setInterval(() => {
@@ -280,4 +292,6 @@ FELIZ AÑO NUEVO ANGELINE`;
     </script>
 </body>
 </html>
+</html>
+
 
