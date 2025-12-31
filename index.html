@@ -10,6 +10,7 @@
             --lila-claro: #e1bee7;
             --lila-medio: #ce93d8;
             --lila-oscuro: #9c27b0;
+            --celeste: #b2ebf2;
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -24,6 +25,38 @@
 
         #canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
+        /* --- NUEVO ESTILO: Título Animado --- */
+        .welcome-container {
+            position: absolute;
+            top: 20%;
+            text-align: center;
+            z-index: 100;
+            width: 100%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animated-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            background: linear-gradient(to right, var(--lila-claro), var(--celeste), var(--lila-medio), var(--lila-claro));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin: 0;
+            filter: drop-shadow(0 0 10px rgba(225, 190, 231, 0.3));
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        /* ----------------------------------- */
+
         #btn-abrir {
             padding: 18px 40px; font-size: clamp(1.2rem, 5vw, 1.8rem);
             font-family: 'Dancing Script', cursive;
@@ -31,6 +64,7 @@
             color: #4a148c; border: none; border-radius: 50px;
             cursor: pointer; box-shadow: 0 0 30px rgba(206, 147, 216, 0.4);
             z-index: 100; font-weight: bold; animation: pulse 2s infinite;
+            margin-top: 50px;
         }
 
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
@@ -95,7 +129,12 @@
 
     <canvas id="canvas"></canvas>
 
-    <button id="btn-abrir" onclick="iniciarSorpresa()">Para Ti Mi Angeline🩵</button>
+    <div id="contenedor-inicio" style="display: flex; flex-direction: column; align-items: center; z-index: 100;">
+        <div class="welcome-container">
+            <h2 class="animated-title">Feliz Año Nuevo 2026</h2>
+        </div>
+        <button id="btn-abrir" onclick="iniciarSorpresa()">Para Ti Mi Angeline 🩵</button>
+    </div>
 
     <div class="glass-card" id="mi-carta">
         <h1>¡Feliz Año Nuevo Mi Angeline!</h1>
@@ -112,13 +151,15 @@ Este año nuevo no sé qué nos prepare, pero tengo claro que si es junto a ti, 
 
 Si necesitas que te demuestre una y otra vez los sentimientos de mi corazón, lo haré. Como dijo la mamá de Go Darim: "Intenta no fijarte en lo que dice una persona, presta atención a cómo actúa. Solo así sabrás si es sincero o no". Por eso, mi plan para este nuevo año es demostrártelo con hechos. Te deseo mucha prosperidad y que este nuevo comienzo nos mantenga unidos.
 
-FELIZ AÑO NUEVO`;
+FELIZ AÑO NUEVO ANGELINE`;
 
         function iniciarSorpresa() {
             const audio = document.getElementById('musica');
             audio.play().catch(e => console.log("Audio Error"));
 
-            document.getElementById('btn-abrir').style.display = 'none';
+            // Oculta todo el bloque inicial (título + botón)
+            document.getElementById('contenedor-inicio').style.display = 'none';
+            
             const card = document.getElementById('mi-carta');
             card.style.display = 'block';
             
@@ -136,24 +177,21 @@ FELIZ AÑO NUEVO`;
                 if (i < textoParaEscribir.length) {
                     container.innerHTML += textoParaEscribir.charAt(i);
                     i++;
-                    // Velocidad un poco más lenta (60ms)
-                    setTimeout(type, 60); 
+                    setTimeout(type, 80); 
                 } else {
                     corazon.style.opacity = "1";
-                    // ¡Explosión masiva al terminar!
                     lluviaDeFuegos();
                 }
             }
             type();
         }
 
-        // Función para crear muchos fuegos artificiales al final
         function lluviaDeFuegos() {
             let disparos = 0;
             const intervaloFinal = setInterval(() => {
                 createFirework();
                 disparos++;
-                if (disparos > 15) clearInterval(intervaloFinal);
+                if (disparos > 20) clearInterval(intervaloFinal);
             }, 200);
         }
 
@@ -165,7 +203,6 @@ FELIZ AÑO NUEVO`;
             resize();
             window.addEventListener('resize', resize);
             animate();
-            // Fuegos lentos mientras escribe
             setInterval(createFirework, 1200);
         }
 
@@ -180,7 +217,7 @@ FELIZ AÑO NUEVO`;
                 this.y = y;
                 this.color = color;
                 this.velocity = {
-                    x: (Math.random() - 0.5) * 10, // Un poco más de fuerza
+                    x: (Math.random() - 0.5) * 10,
                     y: (Math.random() - 0.5) * 10
                 };
                 this.alpha = 1;
